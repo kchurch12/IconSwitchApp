@@ -8,8 +8,8 @@ import androidx.appcompat.content.res.AppCompatResources
 
 class MainActivity : AppCompatActivity() {
 
-    // Track the current state
-    private var isFirstIcon = true
+    // Boolean to track which icon is currently showing
+    private var isHeart = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -17,22 +17,24 @@ class MainActivity : AppCompatActivity() {
 
         val image = findViewById<ImageView>(R.id.myImageView)
 
-        // 1. Short Click: Alternates between Icon 1 and Icon 2
+        // Step 4: Short Click to alternate icons
         image.setOnClickListener {
-            if (isFirstIcon) {
-                image.setImageDrawable(AppCompatResources.getDrawable(this, R.id.ic_star))
+            if (isHeart) {
+                // Use R.drawable to access your SVG files
+                image.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.ic_star))
             } else {
-                image.setImageDrawable(AppCompatResources.getDrawable(this, R.id.ic_heart))
+                image.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.ic_heart))
             }
-            isFirstIcon = !isFirstIcon
+            // Flip the boolean state
+            isHeart = !isHeart
         }
 
-        // 2. Long Click: Changes to the 3rd "State" Icon
+        // Step 4: Long Touch event to change to the third state
         image.setOnLongClickListener {
-            image.setImageDrawable(AppCompatResources.getDrawable(this, R.id.ic_face))
-            Toast.makeText(this, "Long Press Activated!", Toast.LENGTH_SHORT).show()
+            image.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.ic_face))
+            Toast.makeText(this, "Special Icon Activated!", Toast.LENGTH_SHORT).show()
 
-            // Return true means the click is "consumed" and won't trigger a normal click too
+            // 'true' prevents the regular onClick from firing immediately after
             true
         }
     }
